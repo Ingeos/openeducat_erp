@@ -1,0 +1,279 @@
+<templates>
+    <t t-name="openeducat_grading.assignment_action_view" owl="1">
+        <Layout className="'overflow-auto h-100'">
+            <div class="o_form_view o_form_readonly">
+                <div class="o_form_sheet_bg">
+                    <div class="o_form_sheet">
+                        <div style="padding-bottom: 40px;">
+                            <div style="font-size:14px;">
+                                <b>Assignment :</b>
+                                <t t-esc="widget.assignment_name"/>
+                            </div>
+                            <div style="font-size:14px;">
+                                <b>Point :</b>
+                                <t t-esc="widget.assignment_point"/>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-4">
+                                <h5 class="text-center">STATISTICS</h5>
+                                <table class="table" style="margin-top: 14px;">
+                                    <tbody>
+                                        <tr>
+                                            <td style="padding: 5px !important;">Count</td>
+                                            <td style="padding: 5px !important;">
+                                                <t t-esc="widget.count"/>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding: 5px !important;">Minimum Value</td>
+                                            <td style="padding: 5px !important;">
+                                                <t t-esc="widget.minimum_value"/>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding: 5px !important;">Maximum Value</td>
+                                            <td style="padding: 5px !important;">
+                                                <t t-esc="widget.maximum_value"/>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding: 5px !important;">Range</td>
+                                            <td style="padding: 5px !important;">
+                                                <t t-esc="widget.sta_range"/>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding: 5px !important;">Average</td>
+                                            <td style="padding: 5px !important;">
+                                                <t t-esc="widget.average"/>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding: 5px !important;">Median</td>
+                                            <td style="padding: 5px !important;">
+                                                <t t-esc="widget.median"/>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding: 5px !important;">Standard Deviation</td>
+                                            <td style="padding: 5px !important;">
+                                                <t t-esc="widget.std_deviation"/>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding: 5px !important;">Variance</td>
+                                            <td style="padding: 5px !important;">
+                                                <t t-esc="widget.variances"/>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="col-4">
+                                <h5 class="text-center">STATUS DISTRIBUTION</h5>
+                                <table class="table" style="margin-top: 14px;">
+                                    <tbody>
+                                        <tr>
+                                            <td style="padding: 5px !important;">Graded</td>
+                                            <td style="padding: 5px !important;">
+                                                <t t-esc="widget.graded"/>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding: 5px !important;">Needs Grading</td>
+                                            <td style="padding: 5px !important;">
+                                                <t t-esc="widget.need_grade"/>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="col-4">
+                                <h5 class="text-center">GRADE DISTRIBUTION</h5>
+                                <table class="table" style="margin-top: 14px;">
+                                    <tbody>
+                                        <t t-if="widget.grade_count">
+                                            <t t-foreach="widget.grade_count" t-as="grade" t-key="grade">
+                                                <tr>
+                                                    <td style="padding: 5px !important;">
+                                                        <t t-esc="grade"/>
+                                                    </td>
+                                                    <td style="padding: 5px !important;">
+                                                        <t t-esc="grade_value"/>
+                                                    </td>
+                                                </tr>
+                                            </t>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </Layout>
+    </t>
+    <t t-name="openeducat_grading.student_action_view" owl="1">
+        <Layout className="'overflow-auto h-100'">
+            <div class="o_form_view o_form_readonly">
+                <div class="o_form_sheet_bg">
+                    <div class="o_form_sheet">
+                        <div style="padding-bottom: 40px;">
+                            <span style="font-size: 14px;">
+                                <b>Student :</b>
+                            </span>
+                            <t t-esc="widget.student_name"/>
+                            <br/>
+                            <span style="font-size: 14px;">
+                                <b>GradeBook :</b>
+                            </span>
+                            <t t-esc="widget.gradebook_name"/>
+                        </div>
+                        <h5 class="mb16">CATEGORY STATISTICS</h5>
+                        <table class="table">
+                            <tbody>
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Graded</th>
+                                    <th>Grades Published</th>
+                                    <th>Needs Grading</th>
+                                    <th>Archive</th>
+                                </tr>
+                                <tr>
+                                    <td>Assignment</td>
+                                    <td>
+                                        <t t-esc="widget.graded"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="widget.grades_published"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="widget.need_grading"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="widget.grades_archieve"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Attendance</td>
+                                    <td>
+                                        <t t-esc="widget.grades_given_att"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="widget.att_grades_publish"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="widget.grade_att"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="widget.att_grades_archive"/>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </Layout>
+    </t>
+
+
+    <t t-name="grade_book_portal_template">
+        <div id="jqxgrid">
+        </div>
+    </t>
+
+    <t t-name="export_button_template">
+        <div class="d-flex">
+            <button class="btn btn-primary" id="export_csv">
+                Export
+            </button>
+            <div class="m-2 form-check form-switch">
+                <input type="checkbox" id="assignment_toggle" class="form-check-input" checked="1"/>
+                <label class="form-check-label" for="assignment_toggle">
+                    Assignment Summary
+                </label>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="grade_book_widget_template">
+        <div id="jqxgrid">
+        </div>
+    </t>
+
+    <t t-name="grade_book_comment_table_template">
+        <div id="grid_book_comment_table"/>
+    </t>
+
+    <t t-name="grade_book_comment_table_portal_template">
+        <div id="grid_book_comment_table"/>
+    </t>
+
+
+    <t t-name="grade_book_no_data_template">
+        <div class="container pt-5 w-25">
+            <div style="font-size:34px;">
+                No Data Available!
+            </div>
+        </div>
+    </t>
+    <t t-name="student_selection_template">
+        <div class="col-md-6 d-flex p-3 d-lg-none">
+            <label for="student_selection" class="col-md-3">
+                Select Student:
+            </label>
+            <select name="student_selection" class="col-md-5" id="student_selection">
+                <option value="">Select Student</option>
+            </select>
+        </div>
+    </t>
+
+    <t t-name="course_selection_template">
+        <div class="col-md-6 d-flex p-3">
+            <label for="student_selection" class="col-md-3">
+                Select Course:
+            </label>
+            <select name="student_selection" class="col-md-5" id="student_selection">
+                <option value="">Select Course</option>
+            </select>
+        </div>
+    </t>
+
+    <t t-name="batch_selection_template">
+        <div class="col-md-6 d-flex p-3">
+            <label for="student_selection" class="col-md-3">
+                Select Batch:
+            </label>
+            <select name="student_selection" class="col-md-5" id="student_selection">
+                <option value="">Select Batch</option>
+            </select>
+        </div>
+    </t>
+
+    <t t-name="subject_selection_template">
+        <div class="col-md-6 d-flex p-3">
+            <label for="student_selection" class="col-md-3">
+                Select Subject:
+            </label>
+            <select name="student_selection" class="col-md-5" id="student_selection">
+                <option value="">Select Subject</option>
+            </select>
+        </div>
+    </t>
+
+    <t t-name="grade_book_view_drop_down">
+        <div class="col-md-6 p-3 d-none">
+            <label for="grade_book_view" class="col-md-3">
+                Select View Option:
+            </label>
+            <select name="grade_book_view" class="col-md-5" id="grid_view_drop_down">
+                <option value="assignment">Assignment</option>
+<!--                <option value="semester">Semester/Term Wise</option>-->
+<!--                <option value="subject">Subject Wise</option>-->
+<!--                <option value="term_subject">Term &amp; Subject Wise</option>-->
+            </select>
+        </div>
+    </t>
+</templates>
