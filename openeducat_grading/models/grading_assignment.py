@@ -25,7 +25,7 @@ class GradingAssigment(models.Model):
     subject_id = fields.Many2one('op.subject', string='Subject')
     grade = fields.Many2one('op.grade.table', string='Grade')
     point = fields.Float('Points',
-                         default=lambda self: self.grade.grade_table_ids is False)
+                         )
     hide = fields.Boolean(compute='_compute_hide')
     hide_subject = fields.Boolean(compute='_compute_assignment_types')
     gradebook_line_id = fields.One2many('gradebook.line', 'grade_assigment_id',
@@ -74,18 +74,15 @@ class GradingAssigment(models.Model):
 
     @api.depends('grade')
     def _compute_hide(self):
-        if self.grade.grade_table_ids:
-            self.hide = True
-        else:
-            self.hide = False
+        for rec in self:
+            rec.hide = bool(rec.grade.grade_table_ids)
 
     @api.onchange('assignment_type')
-    def _compute_assignment_types(self):
-        for record in self.assignment_type:
-            if record.assign_type == 'attendance':
-                self.hide_subject = True
-            else:
-                self.hide_subject = False
+    def _compute_assignment_types(self):       
+       for rec in self:            
+            rec.hide_subject = any(
+                t.assign_type == 'attendance' for t in rec.assignment_type
+            )
 
     def create_gradeline(self):
         if self.env.context.get('active_ids'):
