@@ -60,10 +60,11 @@ class OpBatch(models.Model):
     def get_bar_graph_datas(self):
         data = []
         attendance = self.env['op.attendance.sheet']
-        for day in range(1, fields.date.today().day + 1):
+        today = fields.Date.today()
+        for day in range(1, today.day + 1):
             value = attendance.search([
                 ('batch_id', '=', self.id),
-                ('attendance_date', '=', fields.date.today().replace(
+                ('attendance_date', '=', today.replace(
                     day=day))],
                 limit=1)
             data.append({'label': str(day),
