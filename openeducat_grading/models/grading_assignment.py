@@ -122,7 +122,7 @@ class GradingAssigment(models.Model):
                 'name': 'GradeBook Line',
                 'type': 'ir.actions.act_window',
                 'view_type': 'form',
-                'view_mode': 'tree,form',
+                'view_mode': 'list,form',
                 'res_model': 'gradebook.line',
                 'domain': [('grade_assigment_id.id', '=', self.id)]
             }
@@ -176,7 +176,7 @@ class GradingAssigment(models.Model):
         value = {
             'name': 'GradeBook Line',
             'view_type': 'form',
-            'view_mode': 'tree,form',
+            'view_mode': 'list,form',
             'res_model': 'gradebook.line',
             'view_id': False,
             'type': 'ir.actions.act_window',
